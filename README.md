@@ -10,8 +10,10 @@ This is a beginner Python console project I built to practice:
 - Login attempts
 - Menu systems
 - Profile creation
+- Banking system
+- Withdraw and deposit
 
-This is not a real authentication system. It is only for learning Python.
+This is not a real authentication system and banking system. It is only for learning Python.
 
 ## Authors
 - [@AulonAjvazi](https://www.github.com/AulonAjvazi)
