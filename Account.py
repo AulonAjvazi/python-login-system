@@ -4,6 +4,11 @@ city = None
 year = None
 current_hobbies = None
 age = None
+balance = 0
+depoist_count = 0
+total_depoist_count = 0
+total_withdrawn = 0
+withdraw_count = 0
 
 while True:
     username = input("Enter your username: ")
@@ -58,14 +63,31 @@ while True:
         login_attempts += 1
         print(f"Invalid username or password. Attempts remaining {3 - login_attempts}")
 
+while True:
+    pin = input("Enter your pin: ")
+
+    if len(pin) < 8:
+        print("Pin must be at least 8 characters")
+
+    elif not pin.isdigit():
+        print("Pin must be an integer")
+
+    else:
+        print("Pin created!")
+        break
+
 
 while True:
     print("============================")
     print("          MENU                    ")
     print("=============================")
     print("1. View profile")
-    print("2. Change password")
-    print("3. Log out")
+    print("2. View Balance")
+    print("3. Withdraw")
+    print("4. Deposit")
+    print("5. Change password")
+    print("6. Log out")
+    print("7. View bank stats")
 
     choice = int(input("Enter your choice: "))
 
@@ -103,8 +125,48 @@ while True:
                     else:
                         print("Age must be an number")
 
-
     elif choice == 2:
+        while True:
+            print(f"Your balance is {balance}")
+            break
+
+    elif choice == 3:
+        while True:
+            entered_pin = input("Enter your pin: ")
+
+            if entered_pin != pin:
+                print("Pin must be equal to your pin")
+
+            else:
+                withdraw_ammount = float(input("Enter your withdraw amount: "))
+                if withdraw_ammount <= 0:
+                    print("Withdraw amount must be positive")
+
+                elif withdraw_ammount > balance:
+                    print("Withdraw amount cannot be greater than your balance")
+
+                else:
+                    balance = balance - withdraw_ammount
+                    print(f"Withdraw successful {withdraw_ammount}$")
+                    print(f"New balance: {balance}")
+                    withdraw_count += 1
+                    total_withdrawn += withdraw_ammount
+                    break
+
+    elif choice == 4:
+            while True:
+                depoist_ammount = float(input("Enter your depoist amount: "))
+                if depoist_ammount <= 0:
+                    print("Depoist amount must be positive")
+                else:
+                    balance += depoist_ammount
+                    depoist_count += 1
+                    total_depoist_count += depoist_ammount
+                    print(f"Depoist successful {depoist_ammount}$")
+                    print(f"New balance: {balance}")
+                    break
+
+    elif choice == 5:
         print("\nChange password")
 
         while True:
@@ -130,6 +192,14 @@ while True:
                 print("Password updated!")
                 break
 
-    elif choice == 3:
+    elif choice == 6:
         print("\nLogging out")
+        break
+
+    elif choice == 7:
+        print(f"Deposits made: {depoist_count}")
+        print(f"Withdrawals made: {withdraw_count}")
+        print(f"Total deposited: {total_depoist_count}€")
+        print(f"Total withdrawn: {total_withdrawn}€")
+        print(f"Current balance: {balance}€")
         break
